@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Age Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="title">Age Verification</h1>
+            
+            <!-- Initial screen: Instructions -->
+            <div id="instructions-screen" class="screen active">
+                <div class="instructions">
+                    <p class="main-text">Take a photo to verify your age</p>
+                    <ul class="checklist">
+                        <li>Make sure your face is clearly visible</li>
+                        <li>Ensure good lighting</li>
+                        <li>Look directly at the camera</li>
+                    </ul>
+                </div>
+                <button id="start-btn" class="btn btn-primary">
+                    <span>Start Camera</span>
+                </button>
+            </div>
+
+            <!-- Camera screen -->
+            <div id="camera-screen" class="screen">
+                <div class="camera-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                </div>
+                <div class="controls">
+                    <button id="capture-btn" class="btn btn-capture">
+                        <span>Take Photo</span>
+                    </button>
+                    <button id="cancel-btn" class="btn btn-secondary">
+                        <span>Cancel</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Processing screen -->
+            <div id="processing-screen" class="screen">
+                <div class="processing-container">
+                    <div class="loader"></div>
+                    <p class="processing-text">Verifying your age, please wait...</p>
+                </div>
+            </div>
+
+            <!-- Result screen: Success (+18) -->
+            <div id="success-screen" class="screen">
+                <div class="result-container">
+                    <div class="result-icon success">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#22c55e" stroke-width="8"/>
+                            <path d="M30 60 L50 80 L90 40" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="result-title">Verification Successful!</h2>
+                    <p class="result-message">You are 18 years or older</p>
+                    <button id="restart-success-btn" class="btn btn-primary">
+                        <span>Verify Another Person</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result screen: Failed (-18) -->
+            <div id="failed-screen" class="screen">
+                <div class="result-container">
+                    <div class="result-icon failed">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#ef4444" stroke-width="8"/>
+                            <path d="M40 40 L80 80 M80 40 L40 80" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="result-title">Verification Failed</h2>
+                    <p class="result-message">You must be 18 years or older</p>
+                    <button id="restart-failed-btn" class="btn btn-primary">
+                        <span>Try Again</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error screen -->
+            <div id="error-screen" class="screen">
+                <div class="error-container">
+                    <div class="error-icon">⚠️</div>
+                    <h2 class="error-title">Error</h2>
+                    <p id="error-message" class="error-message"></p>
+                    <button id="restart-error-btn" class="btn btn-primary">
+                        <span>Try Again</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
